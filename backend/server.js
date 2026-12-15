@@ -29,4 +29,4 @@ app.patch('/api/tasks/:id',async(q,r)=>{const t=await task(q);r.json(await Task.
 app.delete('/api/tasks/:id',async(q,r)=>{const t=await task(q);await t.deleteOne();r.status(204).end();});
 app.post('/api/tasks/:id/comments',async(q,r)=>{const t=await task(q);await Task.updateOne({_id:t._id},{$push:{comments:{author:q.uid,text:z.string().trim().min(1).max(2000).parse(q.body.text),createdAt:new Date()}}});r.json({ok:true});});
 app.use((e,q,r,n)=>{const status=e instanceof z.ZodError?400:e.code===11000?409:e.status||500;if(status===500)console.error(e);r.status(status).json({error:status===500?'Server error':e.code===11000?'Already exists':e.message});});
-await mongoose.connect(MONGO_URI);app.listen(PORT,()=>console.log('TaskForge API ready',PORT));
+await mongoose.connect(MONGO_URI);app.listen(PORT,()=>console.log('Tavlo API ready',PORT));

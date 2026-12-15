@@ -5,7 +5,7 @@ services:
   backend:
     build: ./backend
     environment:
-      MONGO_URI: mongodb://mongo:27017/taskforge
+      MONGO_URI: mongodb://mongo:27017/tavlo
       JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in root .env}
       CLIENT_ORIGIN: http://localhost:4200
     depends_on: [mongo]

@@ -1,4 +1,4 @@
-# TaskForge
+# Tavlo
 MEAN work management starter application. Angular 19, Express 5, MongoDB, JWT.
 
 ## Docker
