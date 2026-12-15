@@ -1,0 +1,18 @@
+services:
+  mongo:
+    image: mongo:7
+    volumes: [mongo-data:/data/db]
+  backend:
+    build: ./backend
+    environment:
+      MONGO_URI: mongodb://mongo:27017/taskforge
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in root .env}
+      CLIENT_ORIGIN: http://localhost:4200
+    depends_on: [mongo]
+    restart: on-failure
+  frontend:
+    build: ./frontend
+    ports: ['4200:80']
+    depends_on: [backend]
+volumes:
+  mongo-data:
